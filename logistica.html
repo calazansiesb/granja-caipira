@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logística — Granja Caipira</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav-colorida">
+  <div class="nav-inner">
+    <a class="logo" href="index.html">🥚 Granja <span>Caipira</span></a>
+    <ul class="nav-botoes">
+      <li><a href="index.html" class="nav-btn nav-visao">Visão Geral</a></li>
+      <li><a href="producao.html" class="nav-btn nav-producao">Produção</a></li>
+      <li><a href="entreposto.html" class="nav-btn nav-entreposto">Entreposto</a></li>
+      <li><a href="logistica.html" class="nav-btn nav-logistica active">Logística</a></li>
+      <li><a href="financeiro.html" class="nav-btn nav-financeiro">Financeiro</a></li>
+      <li><a href="resumo-investimento.html" class="nav-btn nav-resumo">Resumo Invest.</a></li>
+      <li><a href="fluxo-caixa.html" class="nav-btn nav-fluxo">Fluxo de Caixa</a></li>
+      <li><a href="equipe.html" class="nav-btn nav-equipe">Equipe</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">Setor 3 — Logística e Distribuição</div>
+  <h1>Frota, Rotas Assaí e Escala</h1>
+  <p>Peugeot Expert · teto 60 caixas/viagem · teto operacional <strong>42.000 aves</strong> · gargalo M19 (2ª van).</p>
+</div>
+
+<div class="container">
+
+
+
+  <section>
+    <div class="card-grid">
+      <div class="stat-card"><span class="numero">60</span><span class="label">Caixas máx. por viagem</span></div>
+      <div class="stat-card"><span class="numero">14.400</span><span class="label">Ovos máx. por frete</span></div>
+      <div class="stat-card"><span class="numero">R$ 0,98</span><span class="label">Custo por km (CDT)</span></div>
+      <div class="stat-card"><span class="numero">R$ 2.625</span><span class="label">Motorista CLT/mês</span></div>
+    </div>
+    <p><strong>Veículo:</strong> Peugeot Expert 2022 1.5 BlueHDi · 13 km/l · Diesel S10 R$ 7,00/l · Origem: DF-250, Café sem Troco.</p>
+  </section>
+
+  <section>
+    <h2>Premissa de Capacidade</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Parâmetro</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Caixa padrão</td><td>240 ovos (20 cartelas)</td></tr>
+          <tr><td>Teto físico van/viagem</td><td>60 caixas = 14.400 ovos</td></tr>
+          <tr><td>Rotas Assaí</td><td>3 circuitos · 8 lojas DF + entorno</td></tr>
+          <tr><td>Custo rodagem mensal (3 rotas)</td><td>R$ 3.786,67</td></tr>
+          <tr><td>Motorista CLT + provisões</td><td>R$ 2.625,00/mês</td></tr>
+          <tr><td>Custo logístico total atual</td><td>R$ 6.411,67/mês</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fase 1 — Meses 0 a 6 (1 galpão)</h2>
+    <p>Operação folgada: 9.600 ovos/dia = <strong>40 caixas/dia</strong> — abaixo do teto de 60 caixas/viagem.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Valor</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Produção diária</td><td class="num">9.600 ovos (40 cx)</td><td>✅ 67% da capacidade/viagem</td></tr>
+          <tr><td>Entregas Assaí</td><td>3 rotas · 2×/semana cada</td><td>✅ Fracionamento confortável</td></tr>
+          <tr><td>CAPEX frota</td><td class="num">R$ 0</td><td>Van existente</td></tr>
+          <tr><td>OPEX mensal logística</td><td class="num">R$ 6.411,67</td><td>Incluso no OPEX geral</td></tr>
+          <tr><td>Custo por caixa entregue</td><td class="num">~R$ 5,34</td><td>1.200 cx/mês (1 galpão)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fase 2 — Meses 7 a 12 (2 galpões · pico M12)</h2>
+    <p>A partir do <strong>M12</strong>, produção atinge 19.200 ovos/dia = <strong>80 caixas/dia</strong> — supera o teto de 60 caixas por viagem.</p>
+
+    <div class="alert alert-warning">
+      <strong>Rearranjo necessário (M12):</strong> aumentar frequência de viagens na semana (de 2× para 3× por rota) ou realizar 2 saídas no mesmo dia — ainda viável com 1 van, porém no limite operacional.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Medida</th><th>Antes (Fase 1)</th><th>Após M12 (Fase 2)</th></tr></thead>
+        <tbody>
+          <tr><td>Caixas/dia</td><td class="num">40</td><td class="num">80</td></tr>
+          <tr><td>Viagens/semana necessárias</td><td class="num">~6 (folga)</td><td class="num">~10–12 (apertado)</td></tr>
+          <tr><td>OPEX rodagem estimado</td><td class="num">R$ 3.787</td><td class="num">~R$ 5.500</td></tr>
+          <tr><td>Custo por caixa</td><td class="num">R$ 5,34</td><td class="num">~R$ 3,44</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fase 3 — Meses 13 a 24 (Gargalo de escala)</h2>
+
+    <h3>Projeção de volume vs. capacidade da van</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Mês</th><th>Galpões em postura</th><th>Ovos/dia</th><th>Caixas/dia</th><th>Viagens/dia (60 cx)</th><th>Viabilidade 1 van</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>M13–M17</td><td>2 grandes</td><td class="num">19.200</td><td class="num">80</td><td class="num">1,33</td><td>⚠️ Limite</td></tr>
+          <tr style="background:#fff3e0">
+            <td><strong>M19</strong></td><td>3 grandes</td><td class="num">28.800</td><td class="num">120</td><td class="num">2,0</td><td><strong>❌ 2ª van obrigatória</strong></td></tr>
+          <tr style="background:#ffebee">
+            <td><strong>M24</strong></td><td>3G + 1 menor</td><td class="num">33.600</td><td class="num">140</td><td class="num">2,33</td><td><strong>❌ Limite 2 vans</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>*Com 36.000 aves (M19): 120 caixas/dia exigem 2 vans. Com 42.000 aves (M24): 140 caixas/dia no limite operacional com 2 vans — rearranjo de frequência obrigatório.</p>
+
+    <div class="alert alert-success">
+      <strong>Gargalo crítico: Mês 19</strong> — 3 barracões em postura (36.000 aves · 120 caixas/dia). A partir daqui é obrigatória a <strong>2ª van</strong> (R$ 100.000).
+    </div>
+
+    <div class="alert alert-info">
+      <strong>Visão futuro (50.000 aves):</strong> exigiria 3ª van e nova infra avícola — fora do escopo logístico deste plano.
+    </div>
+  </section>
+
+  <section>
+    <h2>Investimento — 2ª Van (M19)</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Tipo</th><th>Valor (R$)</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>2ª van seminova (M19)</td><td>CAPEX</td><td class="num">100.000</td><td>Financiada pelo caixa operacional (Fase 3)</td></tr>
+          <tr><td>2º motorista CLT + provisões</td><td>OPEX</td><td class="num">2.625 / mês</td><td>Mesmo padrão do 1º</td></tr>
+          <tr><td>Rodagem adicional (estimada)</td><td>OPEX</td><td class="num">~2.500 / mês</td><td>40% a mais de km</td></tr>
+        </tbody>
+        <tfoot><tr><td>OPEX logístico com 2 vans</td><td></td><td class="num">~R$ 11.537 / mês</td><td>vs. R$ 6.412 (1 van)</td></tr></tfoot>
+      </table>
+    </div>
+
+    <h3>Impacto no custo por caixa entregue</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fase</th><th>Caixas/mês</th><th>Custo logístico/mês</th><th>R$/caixa</th></tr></thead>
+        <tbody>
+          <tr><td>Fase 1 (1 galpão)</td><td class="num">1.200</td><td class="num">R$ 6.412</td><td class="num">R$ 5,34</td></tr>
+          <tr><td>Fase 2 (2 galpões · M12+)</td><td class="num">2.400</td><td class="num">~R$ 8.125</td><td class="num">R$ 3,39</td></tr>
+          <tr><td>Fase 3 (3–4 galpões · 2 vans M19+)</td><td class="num">4.200</td><td class="num">~R$ 11.537</td><td class="num">R$ 2,75</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Economia de escala: apesar do OPEX logístico dobrar, o custo por caixa cai ~48% do Fase 1 ao Fase 3 com 2 vans.</p>
+  </section>
+
+  <section>
+    <h2>Rotas Assaí — Referência</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rota</th><th>KM</th><th>Custo/viagem</th><th>Dias</th></tr></thead>
+        <tbody>
+          <tr><td>Norte/Central (Sobradinho · Asa Norte)</td><td class="num">~110</td><td class="num">R$ 107,63</td><td>Seg e Qui</td></tr>
+          <tr><td>EPTG/P Sul (V. Pires · Taguatinga · Ceilândia)</td><td class="num">~165</td><td class="num">R$ 161,45</td><td>Seg e Qui</td></tr>
+          <tr><td>Sul/Entorno (Água Claras · Sta Maria · Valparaíso)</td><td class="num">~175</td><td class="num">R$ 171,23</td><td>Ter e Sex</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <strong>Granja Caipira — Setor Logística</strong> · Café sem Troco, DF
+</footer>
+
+</body>
+</html>

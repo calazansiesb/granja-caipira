@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo de Caixa — Granja Caipira</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .investor-panel {
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px rgba(27, 67, 50, 0.25);
+    }
+    .investor-panel h2 { color: #fff; border: none; margin-top: 0; font-size: 1.15rem; }
+    .investor-panel .capital-destaque {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffd166;
+      display: block;
+      margin: 0.5rem 0 1rem;
+    }
+    .semaforo-grid { display: grid; gap: 0.75rem; margin: 1rem 0; }
+    .semaforo-item {
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .breakeven-destaque {
+      background: rgba(255,209,102,0.15);
+      border: 1px solid rgba(255,209,102,0.4);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+    }
+    .memoria-blocos { display: grid; gap: 1rem; margin: 1.5rem 0; }
+    .memoria-bloco {
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      border-left: 5px solid;
+    }
+    .memoria-bloco.granja { background: #f0f7f4; border-color: #2d6a4f; }
+    .memoria-bloco.entreposto { background: #eef4fb; border-color: #2196f3; }
+    .memoria-bloco.contrato { background: #fdf6e9; border-color: #e9a820; }
+    .memoria-bloco h4 { margin: 0 0 0.5rem; font-size: 1rem; }
+    .memoria-bloco .valor { font-size: 1.35rem; font-weight: 800; color: var(--verde-escuro, #1b4332); }
+    .memoria-bloco.entreposto .valor { color: #1565c0; }
+    .memoria-bloco.contrato .valor { color: #7a5c00; }
+    .memoria-total {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 1rem;
+      background: #fff3e0;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+    }
+    .fluxo-table th { font-size: 0.78rem; white-space: nowrap; }
+    .fluxo-table td { font-size: 0.85rem; }
+    .status-vermelho { color: #c62828; font-weight: 600; }
+    .status-amarelo { color: #f57f17; font-weight: 600; }
+    .status-verde { color: #2e7d32; font-weight: 600; }
+    tr.row-vermelho { background: #ffebee !important; }
+    tr.row-amarelo { background: #fff8e1 !important; }
+    tr.row-verde { background: #e8f5e9 !important; }
+    tr.row-expansao { background: #fff3e0 !important; }
+  </style>
+</head>
+<body>
+
+<nav class="nav-colorida">
+  <div class="nav-inner">
+    <a class="logo" href="index.html">🥚 Granja <span>Caipira</span></a>
+    <ul class="nav-botoes">
+      <li><a href="index.html" class="nav-btn nav-visao">Visão Geral</a></li>
+      <li><a href="producao.html" class="nav-btn nav-producao">Produção</a></li>
+      <li><a href="entreposto.html" class="nav-btn nav-entreposto">Entreposto</a></li>
+      <li><a href="logistica.html" class="nav-btn nav-logistica">Logística</a></li>
+      <li><a href="financeiro.html" class="nav-btn nav-financeiro">Financeiro</a></li>
+      <li><a href="resumo-investimento.html" class="nav-btn nav-resumo">Resumo Invest.</a></li>
+      <li><a href="fluxo-caixa.html" class="nav-btn nav-fluxo active">Fluxo de Caixa</a></li>
+      <li><a href="equipe.html" class="nav-btn nav-equipe">Equipe</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">Saúde Financeira · Cage-Free</div>
+  <h1>Fluxo de Caixa e Virada de Chave</h1>
+  <p>Relatório financeiro mês a mês · onde entra, onde sai, fases de prejuízo acumulado e o mês exato do break-even · Café sem Troco, DF. <a href="resumo-investimento.html" class="link-resumo">Resumo para investidor (1 min)</a></p>
+</div>
+
+<div class="container">
+
+  <section class="kpi-bolso-section">
+    <div class="kpi-bolso-header">
+      <h2>📊 Movimentação de Caixa e Lucratividade por Fase</h2>
+      <p>As <strong>Fases 1 e 2</strong> geram margem operacional positiva, mas o valor é <strong>100% reinvestido</strong> para pagar a expansão (Lote 2, Fornari) e amortizar o rombo inicial. <strong>Retirada livre para o bolso = R$ 0,00 até o Mês 10</strong> — o lucro real disponível para retirada só se inicia no <strong>Mês 11</strong>, após o break-even absoluto.</p>
+    </div>
+    <div class="kpi-bolso-grid kpi-bolso-grid--5">
+      <div class="kpi-bolso-card">
+        <span class="kpi-fase">Fase 1 · Meses 1 a 6 · 1 Galpão</span>
+        <div class="kpi-linhas">
+          <div><span>Faturamento</span><strong>R$ 210.240</strong></div>
+          <div><span>Custo total</span><strong>R$ 116.458</strong></div>
+        </div>
+        <div class="kpi-bolso-valor">
+          <span class="kpi-bolso-label" style="color:#c62828">RETIRADA LIVRE</span>
+          <span class="kpi-bolso-num" style="color:#c62828">R$ 0,00</span>
+          <span style="display:block;font-size:0.9rem;font-weight:600;color:#5a6b62;margin-top:0.6rem">Margem Operacional: <strong style="color:#2d6a4f">+ R$ 93.782/mês</strong></span>
+          <span class="kpi-bolso-provisional" style="color:#c62828;font-size:0.72rem;line-height:1.4">100% RETIDO EM CAIXA — Financia o Lote 2 e quita a máquina Fornari</span>
+        </div>
+      </div>
+      <div class="kpi-bolso-card">
+        <span class="kpi-fase">Fase 2 · Meses 7 a 12 · Expansão</span>
+        <div class="kpi-linhas">
+          <div><span>Faturamento</span><strong>R$ 210.240</strong></div>
+          <div><span>Custo recria L2</span><strong>R$ 167.640</strong></div>
+        </div>
+        <div class="kpi-bolso-valor">
+          <span class="kpi-bolso-label" style="color:#c62828">RETIRADA LIVRE</span>
+          <span class="kpi-bolso-num" style="color:#c62828">R$ 0,00</span>
+          <span style="display:block;font-size:0.9rem;font-weight:600;color:#5a6b62;margin-top:0.6rem">Saldo de Amortização: <strong style="color:#d97706">+ R$ 42.600/mês</strong></span>
+          <span class="kpi-bolso-provisional" style="color:#d97706;font-size:0.72rem;line-height:1.4">Caixa usado para zerar o rombo inicial do projeto</span>
+        </div>
+      </div>
+      <div class="kpi-bolso-card">
+        <span class="kpi-fase">Fase 3 · M11+ · 2 Galpões plenos</span>
+        <div class="kpi-linhas">
+          <div><span>Faturamento</span><strong>R$ 420.480</strong></div>
+          <div><span>Custo total</span><strong>R$ 233.280</strong></div>
+        </div>
+        <div class="kpi-bolso-valor">
+          <span class="kpi-bolso-label" style="color:#2d6a4f">💰 DINHEIRO NO BOLSO</span>
+          <span class="kpi-bolso-num" style="color:#2d6a4f">R$ 187.200<span>/mês</span></span>
+        </div>
+      </div>
+      <div class="kpi-bolso-card">
+        <span class="kpi-fase">Fase 3B · 3 Galpões plenos</span>
+        <div class="kpi-linhas">
+          <div><span>Faturamento</span><strong>R$ 630.720</strong></div>
+          <div><span>Custo total</span><strong>R$ 361.920</strong></div>
+        </div>
+        <div class="kpi-bolso-valor">
+          <span class="kpi-bolso-label" style="color:#2d6a4f">💰 DINHEIRO NO BOLSO</span>
+          <span class="kpi-bolso-num" style="color:#2d6a4f">R$ 268.800<span>/mês</span></span>
+        </div>
+      </div>
+      <div class="kpi-bolso-card kpi-bolso-card--max">
+        <span class="kpi-fase">Fase 4 · Teto 42k aves</span>
+        <div class="kpi-linhas">
+          <div><span>Faturamento</span><strong>R$ 736.560</strong></div>
+          <div><span>Custo total</span><strong>R$ 410.460</strong></div>
+        </div>
+        <div class="kpi-bolso-valor">
+          <span class="kpi-bolso-label" style="color:#2d6a4f">💰 DINHEIRO NO BOLSO MÁXIMO</span>
+          <span class="kpi-bolso-num" style="color:#2d6a4f">R$ 326.100<span>/mês</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-crescimento">
+      <h3>Curva de evolução do Caixa Livre (Disponível p/ Retirada no Bolso)</h3>
+      <div class="kpi-barra-wrap">
+        <div class="kpi-barra-item">
+          <div class="kpi-barra" style="height:0%;min-height:4px;background:linear-gradient(180deg,#ffcdd2,#ef5350);border:1px solid #c62828"></div>
+          <span class="kpi-barra-valor" style="color:#c62828">R$ 0</span>
+          <span class="kpi-barra-label">F1 · M1–6</span>
+        </div>
+        <div class="kpi-barra-item">
+          <div class="kpi-barra" style="height:0%;min-height:4px;background:linear-gradient(180deg,#ffe0b2,#fb8c00);border:1px solid #d97706"></div>
+          <span class="kpi-barra-valor" style="color:#d97706">R$ 0</span>
+          <span class="kpi-barra-label">F2 · M7–10</span>
+        </div>
+        <div class="kpi-barra-item">
+          <div class="kpi-barra" style="height:57%;background:linear-gradient(180deg,#52b788,#2d6a4f)"></div>
+          <span class="kpi-barra-valor" style="color:#2d6a4f">187k</span>
+          <span class="kpi-barra-label">F3 · M11+</span>
+        </div>
+        <div class="kpi-barra-item">
+          <div class="kpi-barra" style="height:82%;background:linear-gradient(180deg,#52b788,#2d6a4f)"></div>
+          <span class="kpi-barra-valor" style="color:#2d6a4f">269k</span>
+          <span class="kpi-barra-label">F3B</span>
+        </div>
+        <div class="kpi-barra-item kpi-barra-item--max">
+          <div class="kpi-barra" style="height:100%;background:linear-gradient(180deg,#52b788,#2d6a4f)"></div>
+          <span class="kpi-barra-valor" style="color:#2d6a4f">326k</span>
+          <span class="kpi-barra-label">F4 MAX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="alert alert-bolso-realidade">
+    <strong>⚠️ Realidade do caixa — Meses 1 a 10:</strong> o lucro operacional do Galpão 1 (<strong>R$ 93.782,00/mês</strong> a partir do M4) <strong>não vai para o bolso do produtor</strong>. Esse caixa é integralmente retido para financiar o CAPEX do Lote 2 — pintinhos + infraestrutura no <strong>M4</strong> — e a quitação do embarque da máquina Fornari (<strong>M5</strong>). O verdadeiro <strong>Dinheiro no Bolso</strong>, com saldo acumulado positivo disponível para retirada, só se inicia no <strong>Mês 11</strong>, após o break-even absoluto do <strong>Mês 10</strong>.
+  </div>
+
+
+  <!-- 1. PAINEL DO INVESTIDOR -->
+  <section>
+    <div class="investor-panel">
+      <h2>📊 Painel do Investidor</h2>
+      <span class="capital-destaque">R$ 1.159.140,00</span>
+      <p><strong>Capital Inicial de Arranque Requerido (Meses 0 a 2)</strong> — valor vital para cobrir o poço financeiro inicial antes de entrar R$ 1,00 de receita comercial.</p>
+
+      <div class="semaforo-grid">
+        <div class="semaforo-item">🔴 <strong>Meses 0 a 2 — FASE VERMELHA:</strong> aporte, carência de postura e receitas nulas. Pico de sufoco no caixa.</div>
+        <div class="semaforo-item">🟡 <strong>Mês 3 — FASE AMARELA:</strong> ponto de inflexão. Primeira receita comercial entra e o mês fecha positivo, embora o acumulado continue pagando o investimento inicial.</div>
+        <div class="semaforo-item">🟢 <strong>Meses 4 a 6 — FASE VERDE:</strong> margem operacional de ~R$ 99k/mês com o Galpão 1 no pico — <strong>retida integralmente</strong> para Lote 2 (M4) e quitação Fornari (M5), não indo ao bolso do produtor.</div>
+      </div>
+
+      <div class="breakeven-destaque">
+        <strong>🏁 Break-Even Absoluto — Mês 10</strong><br>
+        Momento em que o saldo acumulado recupera o investimento inicial. O <strong>Dinheiro no Bolso</strong> disponível para retirada só se inicia no <strong>Mês 11</strong>, escalando até R$ 326.100/mês no teto (F4 · 42.000 aves).
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MEMÓRIA VISUAL DE CÁLCULO -->
+  <section>
+    <h2>Memória Visual de Cálculo — Origem do Rombo (M0)</h2>
+    <p>Decomposição do desembolso massivo do <strong>Mês 0: R$ 945.250,00</strong> — antes de qualquer receita.</p>
+
+    <div class="memoria-blocos">
+      <div class="memoria-bloco granja">
+        <h4>🐔 BLOCO GRANJA</h4>
+        <span class="valor">R$ 439.000,00</span>
+        <p>12.000 frangas de 120 dias (R$ 360.000) · Ninhos usados de zinco (R$ 30.000) · Linha de comedouros/silos (R$ 10.000) · Piquetes laterais + Capineira BRS Capiaçu + triturador (R$ 49.000).</p>
+      </div>
+      <div class="memoria-bloco entreposto">
+        <h4>🏗️ BLOCO ENTREPOSTO</h4>
+        <span class="valor">R$ 446.250,00</span>
+        <p>Obra civil alvenaria SIF/SIE ~175 m² · CUB regional (R$ 375.000) · Sinal 50% Fornari FROC + Sugador (R$ 66.250) · Bancadas e estrutura manual provisória (R$ 5.000).</p>
+      </div>
+      <div class="memoria-bloco contrato">
+        <h4>🚜 BLOCO CONTRATO</h4>
+        <span class="valor">R$ 60.000,00</span>
+        <p>Caução comercial equivalente a 3 meses de parcela cheia — paga à vista na assinatura do arrendamento da propriedade.</p>
+      </div>
+    </div>
+    <div class="memoria-total">Total M0 = R$ 439.000 + R$ 446.250 + R$ 60.000 = <strong>R$ 945.250,00</strong></div>
+
+    <div class="alert alert-info">
+      <strong>M1 e M2 (+R$ 213.890):</strong> ração de transição Capul · MO R$ 7.500/mês (granja R$ 2.500 + entreposto R$ 5.000) · arrendamento R$ 12.000/mês — elevam o caixa necessário até <strong>R$ 1.159.140</strong> antes da 1ª receita no M3.
+    </div>
+  </section>
+
+  <!-- 3. TABELA CRONOLÓGICA M0-M6 -->
+  <section>
+    <h2>Tabela Cronológica — Fluxo de Caixa (Meses 0 a 6)</h2>
+    <p>Colunas segmentadas por setor para leitura imediata de onde o dinheiro entra e onde sai.</p>
+
+    <div class="table-wrap">
+      <table class="fluxo-table">
+        <thead>
+          <tr>
+            <th>Mês</th>
+            <th>💰 Entradas</th>
+            <th>🐓 Granja</th>
+            <th>🏗️ Entreposto</th>
+            <th>🚜 Arrend.</th>
+            <th>📊 Saldo Mês</th>
+            <th>📉 Acumulado</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-vermelho">
+            <td><strong>M0</strong></td>
+            <td class="num">—</td>
+            <td class="num">439.000</td>
+            <td class="num">446.250</td>
+            <td class="num">60.000</td>
+            <td class="num neg"><strong>−945.250</strong></td>
+            <td class="num neg"><strong>−945.250</strong></td>
+            <td class="status-vermelho">🔴 Pico de Investimento</td>
+          </tr>
+          <tr class="row-vermelho">
+            <td><strong>M1</strong></td>
+            <td class="num">—</td>
+            <td class="num">39.500</td>
+            <td class="num">7.500</td>
+            <td class="num">12.000</td>
+            <td class="num neg">−54.000</td>
+            <td class="num neg">−999.250</td>
+            <td class="status-vermelho">🔴 Carência · aves em crescimento</td>
+          </tr>
+          <tr class="row-vermelho">
+            <td><strong>M2</strong></td>
+            <td class="num">—</td>
+            <td class="num">39.890</td>
+            <td class="num">7.500</td>
+            <td class="num">12.000</td>
+            <td class="num neg">−54.390</td>
+            <td class="num neg"><strong>−1.053.640</strong></td>
+            <td class="status-vermelho">🔴 Limite do sufoco (pré-receita)</td>
+          </tr>
+          <tr class="row-amarelo">
+            <td><strong>M3</strong></td>
+            <td class="num pos">157.680</td>
+            <td class="num">80.438</td>
+            <td class="num">7.500</td>
+            <td class="num">12.000</td>
+            <td class="num pos"><strong>+64.742</strong></td>
+            <td class="num neg">−988.898</td>
+            <td class="status-amarelo">🟡 Início do faturamento (~60% postura)</td>
+          </tr>
+          <tr class="row-expansao">
+            <td><strong>M4</strong></td>
+            <td class="num pos">210.240</td>
+            <td class="num">296.958</td>
+            <td class="num">7.500</td>
+            <td class="num">12.000</td>
+            <td class="num neg"><strong>−106.218</strong></td>
+            <td class="num neg">−1.095.116</td>
+            <td class="status-vermelho">🔴 Expansão Lote 2 (pintinhos + infra B2)</td>
+          </tr>
+          <tr class="row-verde">
+            <td><strong>M5</strong></td>
+            <td class="num pos">210.240</td>
+            <td class="num">67.320</td>
+            <td class="num">66.250</td>
+            <td class="num">12.000</td>
+            <td class="num pos"><strong>+8.352</strong></td>
+            <td class="num neg">−1.086.764</td>
+            <td class="status-verde">🟢 FROC quitada pelo lucro das aves</td>
+          </tr>
+          <tr class="row-verde">
+            <td><strong>M6</strong></td>
+            <td class="num pos">210.240</td>
+            <td class="num">67.320</td>
+            <td class="num">7.500</td>
+            <td class="num">12.000</td>
+            <td class="num pos"><strong>+69.202</strong></td>
+            <td class="num neg">−1.017.562</td>
+            <td class="status-verde">🟢 FROC instalada · fim lavagem manual</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-grid">
+      <div class="stat-card"><span class="numero">−R$ 1,09M</span><span class="label">Pior acumulado (M4 — expansão)</span></div>
+      <div class="stat-card"><span class="numero">+R$ 64.742</span><span class="label">1ª virada mensal (M3)</span></div>
+      <div class="stat-card"><span class="numero">+R$ 69.202</span><span class="label">💰 Bolso M6 (antes arrend. cheio)</span></div>
+      <div class="stat-card"><span class="numero">R$ 93.782</span><span class="label">💰 Bolso pleno Fase 1/mês</span></div>
+      <div class="stat-card"><span class="numero">M10</span><span class="label">Break-even absoluto</span></div>
+    </div>
+
+    <h3>Detalhamento dos marcos críticos</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mês</th><th>Evento principal</th><th>Impacto no caixa</th></tr></thead>
+        <tbody>
+          <tr><td><strong>M3</strong></td><td>Postura comercial inicia em rampa (~60% · 7.200 ovos/dia)</td><td>Entrada R$ 157.680 · 1º mês com saldo positivo</td></tr>
+          <tr><td><strong>M4</strong></td><td>Entrada Lote 2 — 12.000 pintinhos + infra Barracão 2 (R$ 250.500) + ração recria</td><td>Mês volta negativo (−R$ 106.218) · acumulado atinge −R$ 1.095.116</td></tr>
+          <tr><td><strong>M5</strong></td><td>Quitação 50% embarque Fornari FROC (R$ 66.250)</td><td>Saldo positivo tímido (+R$ 8.352) · máquina paga pelo lucro operacional</td></tr>
+          <tr><td><strong>M6</strong></td><td>FROC instalada · operação mecanizada de lavagem</td><td>💰 Bolso +R$ 69.202 (pré-Fase 1 plena R$ 93.782) · último mês arrend. R$ 12k</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. NOTA DE EXPANSÃO OPERACIONAL -->
+  <section>
+    <h2>Expansão Operacional — M7 ao Break-Even (M10)</h2>
+
+    <div class="alert alert-warning">
+      <strong>Mês 7 — Nova realidade de custos fixos:</strong> o arrendamento sobe para o valor cheio de <strong>R$ 20.000,00/mês</strong>. Simultaneamente, o Galpão 1 em postura plena assume o sustento da ração de crescimento do Lote 2 (Barracão 2 em recria). A equipe do entreposto (2 operadores · R$ 5.000) absorve o volume crescente sem contratação imediata.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mês</th><th>Receita estimada</th><th>Saldo do mês</th><th>Acumulado</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>M7</td><td class="num">R$ 210.240</td><td class="num">~+35.000</td><td class="num neg">~−977.000</td><td>Arrend. R$ 20k · B2 em recria · +2 tratadores granja</td></tr>
+          <tr><td>M8–M9</td><td class="num">R$ 210.240</td><td class="num">~+42.600</td><td class="num neg">~−886.400</td><td>B1 pleno · amortização do rombo</td></tr>
+          <tr style="background:#e8f5e9">
+            <td><strong>M10</strong></td><td class="num pos"><strong>R$ 420.480</strong></td><td class="num pos"><strong>~+180.000</strong></td><td class="num pos"><strong>~+0</strong></td>
+            <td><strong>Break-even absoluto</strong> — Lote 2 inicia postura · receita dobra</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert alert-success">
+      <strong>Estabilização a partir do M10:</strong> com 2 galpões em postura (F3), o <strong>Dinheiro no Bolso sobe para R$ 187.200/mês</strong> — base para autofinanciamento até o teto de <strong>R$ 326.100/mês</strong> (F4 · 42.000 aves).
+    </div>
+  </section>
+
+  <!-- RESUMO DE FASES (referência) -->
+  <section>
+    <h2>Visão por Fases — Dinheiro no Bolso</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Fase</th><th>Meses</th><th>Aves Prod.</th>
+            <th>Faturamento/mês</th><th>Custo/mês</th><th class="col-bolso">💰 Dinheiro no Bolso</th><th>Marco de pessoal / CAPEX</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fase 1</strong></td><td>0–6</td><td class="num">12.000</td>
+            <td class="num">R$ 210.240</td><td class="num">R$ 116.458</td>
+            <td class="num pos col-bolso"><strong>R$ 93.782</strong> <small>(margem · retida M1–10)</small></td>
+            <td>3 func. · obra entreposto · Lote 2 no M4 · FROC M5/M6</td>
+          </tr>
+          <tr>
+            <td><strong>Fase 2</strong></td><td>7–12</td><td class="num">12.000→24.000</td>
+            <td class="num">R$ 210.240</td><td class="num">R$ 167.640</td>
+            <td class="num pos col-bolso">R$ 42.600 <small>(prov.)</small></td>
+            <td>Break-even M10 · arrend. R$ 20k · +2 tratadores granja</td>
+          </tr>
+          <tr>
+            <td><strong>Fase 3</strong></td><td>13–18</td><td class="num">24.000</td>
+            <td class="num">R$ 420.480</td><td class="num">R$ 233.280</td>
+            <td class="num pos col-bolso"><strong>R$ 187.200</strong></td>
+            <td>Lote 3 · Classificadora M18 · +2 entreposto</td>
+          </tr>
+          <tr>
+            <td><strong>Fase 3B</strong></td><td>19–24</td><td class="num">36.000</td>
+            <td class="num">R$ 630.720</td><td class="num">R$ 361.920</td>
+            <td class="num pos col-bolso"><strong>R$ 268.800</strong></td>
+            <td>Lote 4 · 2ª van M19</td>
+          </tr>
+          <tr style="background:#fff9e6">
+            <td><strong>Fase 4</strong></td><td>25+</td><td class="num">42.000</td>
+            <td class="num">R$ 736.560</td><td class="num">R$ 410.460</td>
+            <td class="num pos col-bolso"><strong>R$ 326.100 MAX</strong></td>
+            <td>Teto infra atual · Fase 5 CAPEX civil barracões (M25+)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>OPEX Estabilizado — Galpão 1 (80% postura · M4+)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Detalhe</th><th>Valor (R$)</th></tr></thead>
+        <tbody>
+          <tr><td>Faturamento bruto</td><td>288.000 ovos × R$ 0,73</td><td class="num">210.240</td></tr>
+          <tr><td>Ração Capul postura</td><td>39,6 t × R$ 1,70/kg</td><td class="num">67.320</td></tr>
+          <tr><td>Cartelas + rótulos</td><td>14.400 cartelas</td><td class="num">17.938</td></tr>
+          <tr><td>Caixas de papelão</td><td>1.200 un. × R$ 4,50</td><td class="num">5.400</td></tr>
+          <tr><td>MO — Produção</td><td>1 encarregado/tratador</td><td class="num">2.500</td></tr>
+          <tr><td>MO — Entreposto</td><td>2 operadores</td><td class="num">5.000</td></tr>
+          <tr><td>Logística + fixas</td><td>Combustível, energia, vacinas</td><td class="num">6.300</td></tr>
+          <tr><td>Arrendamento</td><td>M1–M6: R$ 12.000 · M7+: R$ 20.000</td><td class="num">12.000 / 20.000</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2">💰 Dinheiro no Bolso Fase 1 (c/ arrend. R$ 12k M4–6)</td><td class="num pos col-bolso"><strong>R$ 93.782/mês</strong></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cronograma Visual</h2>
+    <div class="timeline">
+      <div class="timeline-item"><h4>M0 — Investimento R$ 945k</h4><p>Granja R$ 439k · Entreposto R$ 446k · Caução R$ 60k</p></div>
+      <div class="timeline-item"><h4>M2 — Pré-receita</h4><p>Acumulado −R$ 1.053.640 · capital requerido R$ 1.159.140</p></div>
+      <div class="timeline-item"><h4>M3 — 🟡 Virada</h4><p>1ª receita · saldo mensal +R$ 64.742</p></div>
+      <div class="timeline-item"><h4>M4 — Expansão Lote 2</h4><p>Pior acumulado −R$ 1.095.116 · pintinhos + infra B2</p></div>
+      <div class="timeline-item"><h4>M5 — FROC quitada</h4><p>Embarque Fornari R$ 66.250 · saldo +R$ 8.352</p></div>
+      <div class="timeline-item"><h4>M6 — 🟢 Operação plena</h4><p>FROC instalada · saldo +R$ 69.202 · acum. −R$ 1.017.562</p></div>
+      <div class="timeline-item"><h4>M7 — Arrend. cheio</h4><p>R$ 20.000/mês · B1 sustenta recria Lote 2</p></div>
+      <div class="timeline-item"><h4>M10 — 🏁 Break-even</h4><p>Lote 2 em postura · acumulado zera · caixa permanentemente positivo</p></div>
+      <div class="timeline-item"><h4>M24 — Teto 42k aves</h4><p>R$ 736.560/mês · infra atual esgotada</p></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <strong>Granja Caipira — Café sem Troco, DF</strong> · Fluxo de Caixa · 2026
+</footer>
+
+</body>
+</html>
